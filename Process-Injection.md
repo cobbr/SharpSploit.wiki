@@ -34,6 +34,8 @@ Feel free to add more injection techniques. :-)
 
 May replace option 2 with: Queue APC on a random thread without performing an detection for an alertable state. Not reliable, but very quiet. 
 
+Refer to Modexp's blog post [Windows Process Injection: Asynchronous Procedure Call (APC)](https://modexp.wordpress.com/2019/08/27/process-injection-apc/) as a reference.
+
 # Thread Hijacking:
 Have options for what event to resume the hijacked thread on. Either use a timer, dynamically add some PIC to the payload to run it in a new thread using CreateThread, or dynamically add some PIC to the payload to use some sort of Windows event/mutex.
 
