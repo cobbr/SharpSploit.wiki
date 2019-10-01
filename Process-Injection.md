@@ -4,6 +4,30 @@ In an effort to provide tool developers with a modular platform for building too
 
 From a tool designer's perspective they should be able to call `Injector.Inject(AllocationType alloc, InjectionType technique, PayloadType payload`). Each of those Type classes are base classes. We implement subclasses for each of them that provide the appropriate logic. The Inject function uses the specified allocation technique to make the payload available to the target process, then calls the InjectionType subclass's `ExecutePayload(Process proc, PayloadType payload)` function to run the payload. Each InjectionType subclass implements functionality for different subclasses of PayloadType. If the injection technique doesn't support a particular payload type, it returns a `PayloadTypeNotSupported` exception. If it does, then it will run the payload, using whatever options were specified when the InjectionType object was instantiated.
 
+## SharpSploit.Execution.Injection
+
+### Base Classes
+* `InjectionType`: Base class for injection techniques.
+* `AllocationType`: Base class for allocation techniques.
+* `PayloadType`: Base class for types of payloads.
+* `VariantType`: Base class for variants of injection techniques.
+
+#### Injection Types
+* `RemoteThreadInject`: Creates a new thread in the target process. 
+* `APCInject`: Queues an Asynchronous Procedure Call (APC) on a thread in the target process.
+* `ThreadHijackInject`: Hijacks a thread in the target process to execute your payload. Uses the Suspend, Inject, Resume (SIR) method to restore the process to its original state after injection.
+
+#### Allocation Types
+* `SectionMapAlloc`: Provide the payload to the target process by creating a Section, mapping it to the current process, writing the payload to the locally mapped view, unmapping it, then mapping the section to the target.
+* `VirtualMemAlloc`: Provide the payload to the target process through the classes `VirtualAllocEx` + `WriteProcessMemory` allocation technique. Allocate virtual memory in the target process, and then write the payload directly to the newly available memory. 
+
+#### Payload Types
+* `PICPayload`: Position-Independent-Code (shellcode) that may be executed directly without the use of any loader or runtime.
+* `ReflectiveDLLPayload`: A DLL designed to be injected reflectively according to Stephen Fewer's Reflective DLL Injection technique. The unmanaged DLL must export the `ReflectiveLoader` function.
+
+#### Exceptions
+* `PayloadTypeNotSupportedException`: Returned when an `InjectionType` or `VariantType` does not support a particular `PayloadType`. 
+ 
 ## Submission Guidelines
 
 In general, every class/technique should provide as many options as possible. If you are asking yourself, "Should I hardcode this, or provide it as an option to the user?" then you should probably just go with the latter.
