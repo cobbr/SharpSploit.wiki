@@ -15,7 +15,7 @@ From a tool designer's perspective they should be able to call `Injector.Inject(
 * `VariantType`: Base class for variants of injection techniques.
 
 #### Injection Types
-SharpSploit uses the [Strategy](https://en.wikipedia.org/wiki/Strategy_pattern) design pattern for specifying the injection algorithm. Each `InjectionType` class implements the `Inject(PayloadType payload, VariantType variant, Process process)` method. For each type of payload supported, they implement a version of the method specifying that PayloadType in the function prototype. The `VariantType` objects also follow this pattern, where they implement the `Inject(PayloadType payload, Process process` method for each type of payload that they support.
+SharpSploit uses the [Strategy](https://en.wikipedia.org/wiki/Strategy_pattern) design pattern for specifying the injection algorithm. Each `InjectionType` class implements the `Inject(PayloadType payload, VariantType variant, Process process)` method. For each type of payload supported, they implement a version of the method specifying that PayloadType in the function prototype. The `VariantType` objects also follow this pattern, where they implement the `Inject(PayloadType payload, Process process)` method for each type of payload that they support.
 
 * `RemoteThreadInject`: Creates a new thread in the target process. 
 * `APCInject`: Queues an Asynchronous Procedure Call (APC) on a thread in the target process.
